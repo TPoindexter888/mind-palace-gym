@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { View, Text, TextInput, Button, FlatList, StyleSheet, Pressable } from 'react-native';
 import { getExercises, addExercise, updateExercise, deleteExercise, Exercise } from '../db/exercises';
+import { Link } from 'expo-router';
 
 export default function ExerciseLibrary() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -20,7 +21,7 @@ export default function ExerciseLibrary() {
 
   async function handleSubmit() {
     if (!name.trim()) return;
-    if (editingId) {
+    if (editingId !== null) {
       await updateExercise(editingId, name, category, unit);
     } else {
       await addExercise(name, category, unit);
@@ -47,6 +48,7 @@ export default function ExerciseLibrary() {
   return (
     <View style={styles.container}>
       <Text style={styles.header}>Exercise Library</Text>
+      <Link href="/plans" style={styles.link}>View Workout Plans →</Link>
 
       <TextInput style={styles.input} placeholder="Exercise name" value={name} onChangeText={setName} />
       <TextInput style={styles.input} placeholder="Category (push/pull/legs)" value={category} onChangeText={setCategory} />
