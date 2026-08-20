@@ -48,7 +48,11 @@ export async function deleteExercise(id: number) {
   await db.runAsync("DELETE FROM exercises WHERE id = ?", id);
 }
 
-export async function getBestAvgRepsAtWeight(exerciseId: number, weight: number, excludeSessionId: number): Promise<number | null> {
+export async function getBestAvgRepsAtWeight(
+  exerciseId: number,
+  weight: number,
+  excludeSessionId: number,
+): Promise<number | null> {
   const db = await getDb();
   const row = await db.getFirstAsync<{ bestAvg: number | null }>(
     `SELECT MAX(sessionAvg) as bestAvg FROM (
@@ -57,7 +61,9 @@ export async function getBestAvgRepsAtWeight(exerciseId: number, weight: number,
        WHERE exercise_id = ? AND weight = ? AND session_id != ?
        GROUP BY session_id
      )`,
-    exerciseId, weight, excludeSessionId
+    exerciseId,
+    weight,
+    excludeSessionId,
   );
   return row?.bestAvg ?? null;
 }

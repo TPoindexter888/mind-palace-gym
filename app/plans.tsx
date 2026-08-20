@@ -21,7 +21,7 @@ export default function Plans() {
   async function handleStart(planId: number | null) {
     const today = new Date().toISOString().slice(0, 10);
     const sessionId = await createSession(planId, today);
-    router.push({ pathname: '/session/[id]', params: { id: sessionId } });
+    router.push({ pathname: "/session/[id]", params: { id: sessionId } });
   }
 
   async function loadPlans() {
