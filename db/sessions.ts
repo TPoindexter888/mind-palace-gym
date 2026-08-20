@@ -45,9 +45,13 @@ export async function getSetsForSession(sessionId: number): Promise<SessionSet[]
 
 export async function logSet(sessionId: number, exerciseId: number, setNumber: number, reps: number, weight: number) {
   const db = await getDb();
-  // is_pr is hardcoded to 0 for now — step 5 (PR detection) replaces this with a real check
   await db.runAsync(
     'INSERT INTO sets (session_id, exercise_id, set_number, reps, weight, is_pr) VALUES (?, ?, ?, ?, ?, 0)',
     sessionId, exerciseId, setNumber, reps, weight
   );
+}
+
+export async function markSessionExerciseAsPr(sessionId: number, exerciseId: number) {
+  const db = await getDb();
+  await db.runAsync('UPDATE sets SET is_pr = 1 WHERE session_id = ? AND exercise_id = ?', sessionId, exerciseId);
 }
